@@ -1,0 +1,47 @@
+export interface User {
+  name: string;
+  surname?: string;
+  pets: string[];
+  colors: string[];
+}
+
+export interface SignResponse {
+  index: number;
+  message: string;
+}
+
+export interface CheckResponse {
+  exists: boolean;
+  index: number | null;
+}
+
+export interface CreateResponse {
+  user: User;
+  message: string;
+}
+
+export interface PetResponse {
+  user: User;
+  message: string;
+}
+
+export interface ColorsResponse {
+  user: User;
+  message: string;
+}
+
+export interface ApiError {
+  error: string;
+}
+
+export type ApiResponse = 
+  | SignResponse 
+  | CheckResponse 
+  | CreateResponse 
+  | PetResponse 
+  | ColorsResponse;
+
+export interface ResponseState {
+  type: 'success' | 'info' | 'error';
+  data: ApiResponse;
+}
